@@ -1,0 +1,6 @@
+data_root_env: BABYWATCHER_DATA
+data_root_default: ~/data/babywatcher
+syrip_root: ${data_root}/syrip
+smoke_root: ${syrip_root}/smoke
+weights_root: ${data_root}/weights
+results_root: ${data_root}/results
