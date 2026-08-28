@@ -53,19 +53,30 @@ def has_mmpose() -> bool:
     return True
 
 
-def _mode() -> str:
-    """功能：rtmlib 的 mode 字母（t/s/m/l）。
+def _normalize_mode(name: str | None) -> str:
+    """功能：把 RTMPose 型号名映射成 rtmlib Body.mode。
 
-    逻辑：从 RTMPOSE_MODEL 解析，默认 s。
+    逻辑：rtmlib 0.0.16 的 Body.MODE 只有 lightweight / balanced / performance
+    （不是 t/s/m/l）。lightweight = YOLOX-tiny + RTMPose-s，作为 CPU 默认。
     """
-    name = os.environ.get("RTMPOSE_MODEL", "rtmpose-s").lower().strip()
-    # 用后缀判断，避免 "t" in "rtmpose" 误匹配 tiny
-    if "tiny" in name or name.endswith("-t") or name.endswith("_t") or name in {"t", "rtmpose-t"}:
-        return "t"
-    for ch in ("s", "m", "l"):
-        if name.endswith(f"-{ch}") or name.endswith(f"_{ch}") or name == ch:
-            return ch
-    return "s"
+    raw = (name or os.environ.get("RTMPOSE_MODEL", "rtmpose-s")).lower().strip()
+    if raw in {"lightweight", "balanced", "performance"}:
+        return raw
+    # 避免 "t" in "rtmpose" 误匹配 tiny
+    if "tiny" in raw or raw.endswith(("-t", "_t")) or raw in {"t", "rtmpose-t"}:
+        return "lightweight"
+    if raw.endswith(("-s", "_s")) or raw in {"s", "rtmpose-s"}:
+        return "lightweight"
+    if raw.endswith(("-m", "_m")) or raw in {"m", "rtmpose-m"}:
+        return "balanced"
+    if raw.endswith(("-l", "_l", "-x", "_x")) or raw in {"l", "x", "rtmpose-l", "rtmpose-x"}:
+        return "performance"
+    return "lightweight"
+
+
+def _mode() -> str:
+    """功能：当前环境对应的 rtmlib mode。"""
+    return _normalize_mode(None)
 
 
 def infer_one(
@@ -102,7 +113,7 @@ def infer_one(
             ) from e
 
     device = device or os.environ.get("DEVICE", "cpu")
-    mode = mode or _mode()
+    mode = _normalize_mode(mode)
     img = np.asarray(Image.open(image_path).convert("RGB"))
     body = Body(to_openpose=False, mode=mode, backend=backend, device=device)
     keypoints, scores = body(img)
