@@ -1,0 +1,8 @@
+# GPU 额外依赖（RTX 4060 等）。
+# 先按 https://pytorch.org/get-started/locally/ 安装带 CUDA 的 torch / torchvision
+# 本文件不钉死 CUDA 轮子 URL。
+ultralytics
+pyyaml
+pillow
+tqdm
+numpy

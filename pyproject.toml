@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "babywatcher"
+version = "0.1.0"
+description = "Infant COCO-17 pose estimation scaffold (SyRIP / YOLO / RTMPose)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "CXOldStar" }]
+dependencies = [
+  "numpy",
+  "pyyaml",
+  "pillow",
+]
+
+[project.optional-dependencies]
+cpu = ["ultralytics", "tqdm"]
+rtmpose = ["rtmlib", "opencv-python-headless", "onnxruntime"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

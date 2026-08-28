@@ -1,0 +1,6 @@
+# CPU 默认依赖。不要在此文件里写 CUDA 轮子。
+numpy
+pyyaml
+pillow
+tqdm
+ultralytics

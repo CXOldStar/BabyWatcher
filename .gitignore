@@ -1,0 +1,39 @@
+# 数据与产物永不进仓库；真实数据在 $BABYWATCHER_DATA
+data/
+datasets/
+runs/
+weights/
+smoke_local/
+
+# 权重 / 序列化
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt
+*.pkl
+
+# Python / 环境
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# 实验跟踪与密钥
+wandb/
+.env
+
+# 媒体（文档插图除外）
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.mp4
+!docs/**/*.png
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store

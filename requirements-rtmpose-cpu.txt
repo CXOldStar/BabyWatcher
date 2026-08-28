@@ -1,0 +1,6 @@
+# RTMPose CPU 推理（rtmlib + ONNX）
+rtmlib
+opencv-python-headless
+onnxruntime
+numpy
+pillow
